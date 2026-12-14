@@ -16,7 +16,7 @@ import pe.nom.charlygastelo.app.creditservice.infrastructure.adapter.in.rest.dto
 import pe.nom.charlygastelo.app.creditservice.infrastructure.adapter.in.rest.mapper.CreditRestMapper;
 
 @RestController
-@RequestMapping("/credits")
+@RequestMapping("/api/credits")
 @SecurityRequirement(name = "bearerAuth")
 @RequiredArgsConstructor
 public class CreditController {
