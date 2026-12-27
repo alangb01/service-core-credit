@@ -2,5 +2,9 @@ spring:
   application:
     name: service-core-credit
 
+security:
+  jwt:
+    public-key: classpath:publicKey.pem
+
 #  config:
 #    import: "configserver:http://localhost:8888"

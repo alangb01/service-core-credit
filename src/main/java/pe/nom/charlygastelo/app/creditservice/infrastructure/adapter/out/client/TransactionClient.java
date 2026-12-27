@@ -7,6 +7,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import pe.nom.charlygastelo.app.creditservice.infrastructure.adapter.out.client.dto.CreateCardConsumptionRequest;
 import pe.nom.charlygastelo.app.creditservice.infrastructure.adapter.out.client.dto.CreateCreditPaymentRequest;
 import pe.nom.charlygastelo.app.creditservice.infrastructure.adapter.out.client.dto.CreateDisbursementRequest;
+import pe.nom.charlygastelo.app.creditservice.infrastructure.config.security.BearerTokenRelayFilter;
 import reactor.core.publisher.Mono;
 
 /**
@@ -18,9 +19,13 @@ public class TransactionClient {
     private final WebClient webClient;
 
     public TransactionClient(WebClient.Builder builder,
-                             @Value("${client.transaction-service.base-url}") String baseUrl) {
+                             @Value("${client.transaction-service.base-url}") String baseUrl,
+                             BearerTokenRelayFilter bearerTokenRelayFilter) {
 
-        this.webClient = builder.baseUrl(baseUrl).build();
+        this.webClient = builder
+                .baseUrl(baseUrl)
+                .filter(bearerTokenRelayFilter)
+                .build();
     }
 
     public Mono<Void> createDisbursement(String creditId,
